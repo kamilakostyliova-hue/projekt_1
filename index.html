@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Quicksand:wght@400;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+
+<title>Magic Garden ✨</title>
+</head>
+
+<body>
+<div class="stars-bg"></div>
+<div class="header-box">
+  <h1 class="title">✨ L-System: ✨</h1>
+  <p class="subtitle">🌿 Roślina generowana algorytmicznie</p>
+</div>
+<div class="chart-box">
+    <h3>📊 Wzrost</h3>
+    <canvas id="chartCanvas" width="350" height="250"></canvas>
+    <div class="chart-buttons">
+<button class="chart-btn" onclick="setChartMode('full')">📊 Pełny</button>
+</div>
+  </div>
+<div class="draw-area">
+  <canvas id="canvas"></canvas>
+</div>
+
+<div class="controls">
+  
+  <label>🌿 Iteracje: <span id="iterValue">4</span></label>
+  <input type="range" id="iterSlider" min="1" max="6" value="4">
+
+  <label>🌸 Kąt: <span id="angleValue">30</span>°</label>
+  <input type="range" id="angleSlider" min="10" max="45" value="30">
+  <label>⚡ Szybkość: <span id="speedValue">5</span></label>
+  <input type="range" id="speedSlider" min="1" max="50" value="5">
+
+<button type="button" onclick="start()">▶ Start</button>
+<button type="button" onclick="reset()">🔄 Reset</button>
+<button type="button" onclick="pause()">⏸ Pause</button>
+<button onclick="autoGrow()">🌱 Auto</button>
+<label>Styl:</label>
+<select id="styleSelect">
+  <option value="natural">🌿 Naturalny</option>
+  <option value="pastel">🌸 Pastelowy</option>
+  <option value="neon">✨ Neon</option>
+</select>
+  <label>Tryb:</label>
+<select id="modeSelect">
+  <option value="plant">Roślina</option>
+  <option value="bush">Krzak</option>
+  <option value="spiral">Spirala</option>
+</select>
+
+</div>
+  <div class="stats">
+  <p><span id="branchLabelText">🌿 Gałęzie:</span> <span id="branchCount">0</span></p>
+  <p>🌸 Końcówki: <span id="endCount">0</span></p>
+  <p>🔢 Iteracja: <span id="iterStat">0</span></p>
+  <p>⏱️ Czas: <span id="timeStat">0</span>s</p>
+</div>
+
+<div class="music-btn" onclick="toggleMusic()">🌸</div>
+<div class="description">
+  <p id="descText"></p>
+</div>
+<div class="info-circle" onclick="toggleInfo()">i</div>
+<div id="infoPanel" class="info-panel">
+  <h3>Opis</h3>
+  <p id="infoText"></p>
+</div>
+
+<audio id="music" loop>
+  <source src="music.mp3">
+</audio>
+
+<script src="script.js" defer></script>
+</div>
+</body>
+<img src="herb.jpg" class="uni-logo">
+
+</html>
